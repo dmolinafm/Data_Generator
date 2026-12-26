@@ -2,13 +2,15 @@ from faker import Faker
 import pandas as pd
 import random
 import csv
+from sim_hc_number import valores_absolutos
 
 fake = Faker('es_MX')
+registros = []
 
-Dir_number = 2
-Gte_number = 5
-Lid_number = 17
-Exec_number = 120
+Dir_number = valores_absolutos["directores"]
+Gte_number = valores_absolutos["gerentes"]
+Lid_number = valores_absolutos["lideres"]
+Exec_number = valores_absolutos["ejecutivos"]
 
 directores = []
 gerentes = []
