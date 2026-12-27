@@ -1,0 +1,24 @@
+# Entornos virtuales
+venv/
+.venv/
+ENV/
+
+# Bytecode y caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Variables de entorno reales (nunca subir)
+.env
+.env.*
+!.env.example
+
+# Salidas generadas / datos temporales
+*.csv
+*.parquet
+output/
+dist/
+build/
