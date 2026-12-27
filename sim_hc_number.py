@@ -38,8 +38,12 @@ def obtener_valores_absolutos(porcentajes: dict[str, int], total: int) -> dict[s
 
     faltan = total - sum(base.values())
     sobrantes = {rol: exactos[rol] - base[rol] for rol in porcentajes}
+
+    orden = sorted(sobrantes, key=lambda rol: sobrantes[rol], reverse=True)
+    for i in range(faltan):
+        base[orden[i % len(orden)]] += 1
+
     return base
 
 valores_absolutos = obtener_valores_absolutos(resultado, number_hc)
-print(f"Número total de empleados: {number_hc}")
-print(f"Valores absolutos por rol: {valores_absolutos}")
+assert sum(valores_absolutos.values()) == number_hc, "La suma de los valores absolutos no coincide con el número total de empleados."

@@ -2,7 +2,7 @@ from faker import Faker
 import pandas as pd
 import random
 import csv
-from sim_hc_number import valores_absolutos
+from sim_hc_number import valores_absolutos, number_hc
 
 fake = Faker('es_MX')
 registros = []
@@ -43,6 +43,7 @@ for i in range(Exec_number):
 df_executivos = pd.DataFrame(executivos)
 org=df_executivos.to_csv('org_chart.csv', index=False, quoting=csv.QUOTE_NONNUMERIC)
 
-
+print("HC:", number_hc, "| cuotas: ", valores_absolutos)
+print("listas:", {'Directores': len(directores), 'Gerentes': len(gerentes), 'Líderes': len(lideres), 'Ejecutivos': len(executivos)})
 
 
