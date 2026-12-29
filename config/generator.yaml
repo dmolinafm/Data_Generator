@@ -8,8 +8,8 @@ run:
   format: "parquet" # parquet | csv
 
 volumes:
-  employees: 45
-  accounts: 300
+  employees: [45, 100]
+  accounts_per_executive: [40, 110]
   opportunities_per_account: [0, 4]
   activities_per_opp: [1, 12]
   tasks_per_account: [0, 6]

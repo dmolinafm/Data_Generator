@@ -22,3 +22,6 @@ __pycache__/
 output/
 dist/
 build/
+
+# Generated CRM datasets
+/data/processed/

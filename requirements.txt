@@ -1,0 +1,4 @@
+PyYAML>=6.0
+Faker>=20.0
+pandas>=2.0
+pyarrow>=14.0
