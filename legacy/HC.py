@@ -2,7 +2,7 @@ from faker import Faker
 import pandas as pd
 import random
 import csv
-from sim_totals import absolute_values, number_hc
+from legacy.sim_totals import absolute_values, number_hc
 
 fake = Faker('es_MX')
 registros = []
