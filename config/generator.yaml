@@ -1,0 +1,25 @@
+run:
+  seed: 20261229
+  locale: es_MX # Switch to en_US if fully English synthetic text is preferred
+  date_range:
+    start: "2025-01-01"
+    end: "2026-12-31"
+  output_dir: "./data/processed"
+  format: "parquet" # parquet | csv
+
+volumes:
+  employees: 45
+  accounts: 300
+  opportunities_per_account: [0, 4]
+  activities_per_opp: [1, 12]
+  tasks_per_account: [0, 6]
+
+realism:
+  month_end_multiplier: 1.8
+  win_rate_by_segment:
+    Enterprise: 0.22
+    MidMarket: 0.30
+    SMB: 0.38
+  dirty_data:
+    enabled: false
+    null_rate: 0.02
