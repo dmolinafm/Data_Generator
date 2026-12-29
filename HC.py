@@ -2,48 +2,47 @@ from faker import Faker
 import pandas as pd
 import random
 import csv
-from sim_hc_number import valores_absolutos, number_hc
+from sim_totals import absolute_values, number_hc
 
 fake = Faker('es_MX')
 registros = []
 
-Dir_number = valores_absolutos["directores"]
-Gte_number = valores_absolutos["gerentes"]
-Lid_number = valores_absolutos["lideres"]
-Exec_number = valores_absolutos["ejecutivos"]
+Dir_number = absolute_values["directors"]
+Mng_number = absolute_values["managers"]
+TmL_number = absolute_values["leaders"]
+Exec_number = absolute_values["executives"]
 
-directores = []
-gerentes = []
-lideres = []
-executivos = []
+directors = []
+managers = []
+leaders = []
+executives = []
 
 for i in range(Dir_number):
     Dir = fake.name()
-    Dir_id = fake.unique.random_int(min=1000, max=9999)
-    directores.append({'Director': Dir, 'Director_ID': Dir_id})
+    Dir_id = f"D-{fake.unique.random_int(min=10000, max=99999)}"
+    directors.append({'Director': Dir, 'Director_ID': Dir_id})
 
-for i in range(Gte_number):
-    dir_selec = random.choice(directores)
-    Gte = fake.name()
-    Gte_id = fake.unique.random_int(min=1000, max=9999)
-    gerentes.append({'Gerente': Gte, 'Gerente_ID': Gte_id, 'Director': dir_selec['Director'], 'Director_ID': dir_selec['Director_ID']})
+for i in range(Mng_number):
+    dir_select = random.choice(directors)
+    Mng = fake.name()
+    Mng_id = f"M-{fake.unique.random_int(min=10000, max=99999)}"
+    managers.append({'Manager': Mng, 'Manager_ID': Mng_id, 'Director': dir_select['Director'], 'Director_ID': dir_select['Director_ID']})
 
-for i in range(Lid_number):
-    gte_elegido = random.choice(gerentes)
-    Lid = fake.name()
-    Lid_id = fake.unique.random_int(min=1000, max=9999)
-    lideres.append({'Líder': Lid, 'Líder_ID': Lid_id, 'Gerente': gte_elegido['Gerente'],'Gerente_ID': gte_elegido['Gerente_ID'], 'Director': gte_elegido['Director'], 'Director_ID': gte_elegido['Director_ID']})
+for i in range(TmL_number):
+    mng_select = random.choice(managers)
+    TmL = fake.name()
+    TmL_id = f"L-{fake.unique.random_int(min=10000, max=99999)}"
+    leaders.append({'LLeader': TmL, 'LLeader_ID': TmL_id, 'Manager': mng_select['Manager'], 'Manager_ID': mng_select['Manager_ID'], 'Director': mng_select['Director'], 'Director_ID': mng_select['Director_ID']})
 
 for i in range(Exec_number):
-    lid_selec = random.choice(lideres)
+    TmL_selec = random.choice(leaders)
     Exec = fake.name()
-    Exec_id = fake.unique.random_int(min=1000, max=9999)
-    executivos.append({'Ejecutivo': Exec, 'Ejecutivo_ID': Exec_id, 'Líder': lid_selec['Líder'], 'Líder_ID': lid_selec['Líder_ID'], 'Gerente': lid_selec['Gerente'], 'Gerente_ID': lid_selec['Gerente_ID'], 'Director': lid_selec['Director'], 'Director_ID': lid_selec['Director_ID']})
+    Exec_id = f"E-{fake.unique.random_int(min=10000, max=99999)}"
+    executives.append({'Ejecutivo': Exec, 'Ejecutivo_ID': Exec_id, 'LLeader': TmL_selec['LLeader'], 'LLeader_ID': TmL_selec['LLeader_ID'], 'Manager': TmL_selec['Manager'], 'Manager_ID': TmL_selec['Manager_ID'], 'Director': TmL_selec['Director'], 'Director_ID': TmL_selec['Director_ID']})
 
-df_executivos = pd.DataFrame(executivos)
-org=df_executivos.to_csv('org_chart.csv', index=False, quoting=csv.QUOTE_NONNUMERIC)
+df_executives = pd.DataFrame(executives)
+org=df_executives.to_csv('org_chart.csv', index=False, quoting=csv.QUOTE_NONNUMERIC)
 
-print("HC:", number_hc, "| cuotas: ", valores_absolutos)
-print("listas:", {'Directores': len(directores), 'Gerentes': len(gerentes), 'Líderes': len(lideres), 'Ejecutivos': len(executivos)})
-
+print("HC:", number_hc, "| cuotas: ", absolute_values)
+print("listas:", {'Directores': len(directors), 'Gerentes': len(managers), 'Líderes': len(leaders), 'Ejecutivos': len(executives)})
 
