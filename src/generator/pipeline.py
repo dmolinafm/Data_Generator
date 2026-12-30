@@ -474,3 +474,26 @@ def run_pipeline(
         encoding="utf-8",
     )
     return tables
+if __name__ == "__main__":
+    import argparse
+    import inspect
+
+    parser = argparse.ArgumentParser(description="Run the synthetic CRM data generator.")
+    parser.add_argument(
+        "--config",
+        type=str,
+        default=None,
+        help="Optional path to generator.yaml",
+    )
+    args = parser.parse_args()
+
+    sig = inspect.signature(run_pipeline)
+    if args.config and "config_path" in sig.parameters:
+        tables = run_pipeline(config_path=args.config)
+    elif args.config and len(sig.parameters) >= 1:
+        tables = run_pipeline(args.config)
+    else:
+        tables = run_pipeline()
+
+    summary = ", ".join(f"{name}={len(rows)}" for name, rows in tables.items())
+    print(f"Generated tables: {summary}")
