@@ -6,11 +6,11 @@ Built with AI agent assistance for refactoring, test runs, and documentations; a
 
 ## Architecture
 
-**`config/generator.yaml`**: Single source of truth for simulation parameters, volumes, data, ranges, and random seed.
-**`src/generator/pipeline.py`**: Orchestrator that coordinantes the builders and writes outputs.
-**`src/generator/`**: Dedicated builders (`org_chart`, `accounts`, `opportunities`, `activities`,`tasks`), shared seeded `SimContext`, and date utilities.
-**`tests/`**: Automated unit tests verifying generation and data invariants.
-**`legacy/`**: Archived initial scripts kept for reference.
+**`config/generator.yaml`**: Single source of truth for simulation parameters, volumes, data, ranges, and random seed.  
+**`src/generator/pipeline.py`**: Orchestrator that coordinantes the builders and writes outputs.  
+**`src/generator/`**: Dedicated builders (`org_chart`, `accounts`, `opportunities`, `activities`,`tasks`), shared seeded `SimContext`, and date utilities.  
+**`tests/`**: Automated unit tests verifying generation and data invariants.  
+**`legacy/`**: Archived initial scripts kept for reference.  
 
 ## Quickstart
 
@@ -22,9 +22,9 @@ cd Data_Generator
 python -m venv venv
 ```
 
-Activate the environment:
-Linux / macOS: source venv/bin/activate
-Windows (PowerShell): .\venv\Scripts\Activate.ps1
+Activate the environment:  
+**Linux / macOS:** ```source venv/bin/activate```  
+**Windows (PowerShell):** ```.\venv\Scripts\Activate.ps1```  
 
 ### 2. Install dependencies
 
@@ -49,8 +49,8 @@ python -m unittest discover -s tests -v
 
 The pipeline generates related tables in **Parquet** format:
 
-org_chart
-accounts
-opportunities
-activities
+org_chart  
+accounts  
+opportunities  
+activities  
 tasks
